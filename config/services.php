@@ -40,4 +40,11 @@ return [
         'url' => 'https://openrouter.ai/api/v1/chat/completions',
     ],
 
+    // BPS API
+    'bps' => [
+        'api_key' => env('BPS_API_KEY'),
+        'domain' => env('BPS_DOMAIN', '3518'),
+        'base_url' => 'https://webapi.bps.go.id/v1/api/',
+    ],
+
 ];

@@ -5,6 +5,10 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\WeatherController;
 use App\Http\Controllers\ChatAIController;
+use App\Http\Controllers\BPSController;
+
+Route::get('/bps/statistics', [BPSController::class, 'statistics']);
+Route::get('/bps/shallot-statistics', [BPSController::class, 'shallotStatistics']);
 
 Route::get('/', [DashboardController::class, 'index'])
     ->name('dashboard');

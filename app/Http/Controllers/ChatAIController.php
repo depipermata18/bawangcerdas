@@ -85,6 +85,7 @@ PROMPT;
 
         try {
             // 4. REQUEST KE OPENROUTER
+
             $response = Http::withToken($apiKey)
                 ->acceptJson()
                 ->asJson()
@@ -104,16 +105,28 @@ PROMPT;
                         ],
                     ],
 
-                    'max_tokens' => 1800,
+                    'max_tokens' => 2048,
                     'temperature' => 0.5,
 
-                    // Mengurangi token yang digunakan untuk reasoning.
+                    // Meminta model tidak menggunakan reasoning.
                     'reasoning' => [
-                        'effort' => 'low',
+                        'enabled' => false,
                     ],
                 ]);
 
             $data = $response->json();
+
+            // Catat informasi respons tanpa menyimpan isi reasoning.
+            Log::info('Hasil respons OpenRouter.', [
+                'requested_model' => $model,
+                'returned_model' => data_get($data, 'model'),
+                'finish_reason' => data_get($data, 'choices.0.finish_reason'),
+                'usage' => data_get($data, 'usage'),
+                'has_content' => !empty(
+                    data_get($data, 'choices.0.message.content')
+                ),
+            ]);
+
 
             // 5. PERIKSA ERROR OPENROUTER
             if (!$response->successful()) {
