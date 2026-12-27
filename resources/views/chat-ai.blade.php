@@ -7,6 +7,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <title>BAWANGCERDAS AI | Smart Farming Nganjuk</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/logo-bawangcerdas.png') }}">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -768,6 +769,9 @@
                 font-size: 31px;
             }
         }
+    
+        .logo-img { width: 72%; height: 72%; object-fit: contain; }
+        .brand-icon:has(.logo-img), .welcome-icon:has(.logo-img), .avatar:has(.logo-img) { background: #fff; }
     </style>
 </head>
 
@@ -787,7 +791,7 @@
             </a>
 
             <div class="brand">
-                <div class="brand-icon">🌱</div>
+                <div class="brand-icon"><img src="{{ asset('images/logo-bawangcerdas.png') }}" alt="Logo BawangCerdas AI" class="logo-img"></div>
                 <div>
                     <div class="brand-name">BAWANGCERDAS AI</div>
                     <div class="brand-subtitle">Smart Farming Nganjuk</div>
@@ -846,7 +850,7 @@
 
                 <div class="welcome" id="welcome">
 
-                    <div class="welcome-icon">🌱</div>
+                    <div class="welcome-icon"><img src="{{ asset('images/logo-bawangcerdas.png') }}" alt="Logo BawangCerdas AI" class="logo-img"></div>
 
                     <h2>Halo, Selamat Datang!</h2>
 
@@ -996,7 +1000,11 @@
 
         const avatar = document.createElement('div');
         avatar.className = 'avatar';
-        avatar.textContent = type === 'user' ? '👤' : '🌱';
+        if (type === 'user') {
+            avatar.textContent = '👤';
+        } else {
+            avatar.innerHTML = '<img src="{{ asset('images/logo-bawangcerdas.png') }}" alt="Logo BawangCerdas AI" class="logo-img">';
+        }
 
         const content = document.createElement('div');
         content.className = 'message-content';
@@ -1027,7 +1035,7 @@
 
         const avatar = document.createElement('div');
         avatar.className = 'avatar';
-        avatar.textContent = '🌱';
+        avatar.innerHTML = '<img src="{{ asset('images/logo-bawangcerdas.png') }}" alt="Logo BawangCerdas AI" class="logo-img">';
 
         const content = document.createElement('div');
         content.className = 'message-content';
@@ -1161,7 +1169,7 @@
 
         const icon = document.createElement('div');
         icon.className = 'welcome-icon';
-        icon.textContent = '🌱';
+        icon.innerHTML = '<img src="{{ asset('images/logo-bawangcerdas.png') }}" alt="Logo BawangCerdas AI" class="logo-img">';
 
         const title = document.createElement('h2');
         title.textContent = 'Halo, Selamat Datang!';
