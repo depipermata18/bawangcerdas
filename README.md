@@ -310,7 +310,33 @@ Buka browser dan akses:
 ```text
 http://127.0.0.1:8000
 ```
+### G. Pengelolaan API Key dan Konfigurasi Layanan
 
+BAWANGCERDAS AI menggunakan mekanisme Environment Variables (`.env`) untuk menyimpan konfigurasi dan kredensial layanan eksternal.
+
+API key tidak ditanamkan langsung pada kode frontend maupun repository GitHub publik untuk menjaga keamanan aplikasi.
+
+**Daftar konfigurasi API:**
+
+| Layanan | Environment Variable | Fungsi |
+|---|---|---|
+| BPS API | `BPS_API_KEY` | Mengakses statistik pertanian resmi |
+| OpenRouter | `OPENROUTER_API_KEY` | Menghubungkan layanan konsultasi AI |
+| Open-Meteo | Tidak memerlukan API key | Mengambil informasi cuaca |
+| OpenStreetMap | Tidak memerlukan API key untuk tile standar | Menampilkan peta interaktif |
+| Nominatim | Tidak menggunakan API key pada konfigurasi yang digunakan | Pencarian lokasi geografis |
+
+**Lokasi konfigurasi:**
+
+- Pengembangan lokal: file `.env`.
+- Deployment online: Environment Variables pada dashboard hosting Rimbra.
+- Template konfigurasi: `.env.example`.
+
+**Transparansi integrasi:**
+
+Untuk keperluan penilaian dan verifikasi, juri dapat memeriksa integrasi layanan melalui source code pada repository GitHub, khususnya bagian Service, Controller, dan konfigurasi API.
+
+API key merupakan kredensial privat dan tidak dibagikan kepada publik. Pengujian integrasi dilakukan melalui aplikasi yang telah dikonfigurasi menggunakan kredensial layanan masing-masing.
 ---
 
 ## 9. Sumber Data
