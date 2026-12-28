@@ -1009,6 +1009,7 @@
         }
 
 
+
         // ==========================================
         // 21. MENGHITUNG PERUBAHAN DATA TAHUNAN
         // ==========================================
@@ -1018,11 +1019,12 @@
             previous,
             valueId,
             captionId,
-            label
+            label,
+            currentYear,
+            previousYear
         ) {
 
             const valueEl = document.getElementById(valueId);
-
             const caption = document.getElementById(captionId);
 
             if (
@@ -1034,31 +1036,31 @@
                 valueEl.textContent = '--';
 
                 caption.textContent =
-                'Data pembanding tidak tersedia atau bernilai nol.';
+                    `Data pembanding tahun ${previousYear} tidak tersedia.`;
 
                 return;
 
             }
 
             const pct =
-            (Number(current) - Number(previous)) /
-            Number(previous) * 100;
+                (Number(current) - Number(previous)) /
+                Number(previous) * 100;
 
             valueEl.textContent =
-            (pct > 0 ? '+' : '') + fmt(pct, 1) + '%';
+                (pct > 0 ? '+' : '') + fmt(pct, 1) + '%';
 
             valueEl.className =
-            'font-display text-xl font-extrabold mt-1 ' +
-            (
-                pct > 0
-                ? 'text-leaf'
-                : pct < 0
-                ? 'text-onion'
-                : 'text-ink'
-            );
+                'font-display text-xl font-extrabold mt-1 ' +
+                (
+                    pct > 0
+                        ? 'text-leaf'
+                        : pct < 0
+                            ? 'text-onion'
+                            : 'text-ink'
+                );
 
             caption.textContent =
-            `${label} dibanding tahun sebelumnya.`;
+                `${label}: ${currentYear} dibanding ${previousYear}.`;
 
         }
 
@@ -1067,7 +1069,10 @@
         // 22. MEMPERBARUI PERBANDINGAN TAHUN
         // ==========================================
 
-        function updateComparison(current, previous) {
+        function updateComparison(current, previous, year) {
+
+            const currentYear = Number(year);
+            const previousYear = currentYear - 1;
 
             if (!previous) {
 
@@ -1076,7 +1081,9 @@
                     null,
                     'areaChange',
                     'areaChangeCaption',
-                    'Perubahan luas panen'
+                    'Luas panen',
+                    currentYear,
+                    previousYear
                 );
 
                 setChange(
@@ -1084,7 +1091,9 @@
                     null,
                     'productionChange',
                     'productionChangeCaption',
-                    'Perubahan produksi'
+                    'Produksi',
+                    currentYear,
+                    previousYear
                 );
 
                 return;
@@ -1096,7 +1105,9 @@
                 sumField(previous, 'harvest_area_ha'),
                 'areaChange',
                 'areaChangeCaption',
-                'Perubahan luas panen'
+                'Luas panen',
+                currentYear,
+                previousYear
             );
 
             setChange(
@@ -1104,10 +1115,13 @@
                 sumField(previous, 'production_quintal'),
                 'productionChange',
                 'productionChangeCaption',
-                'Perubahan produksi'
+                'Produksi',
+                currentYear,
+                previousYear
             );
 
         }
+
 
 
         // ==========================================
@@ -1141,6 +1155,7 @@
         }
 
 
+ 
         // ==========================================
         // 24. MEMUAT SELURUH STATISTIK BPS
         // ==========================================
@@ -1169,38 +1184,31 @@
 
                 currentDistricts = districts;
 
-
                 // Tampilkan tabel
                 renderTable(districts);
-
 
                 // Tampilkan grafik
                 renderCharts(districts);
 
-
                 // Tampilkan peringkat kecamatan
                 renderRankings(districts);
-
 
                 // Perbarui ringkasan
                 updateSummary(districts, year);
 
-
                 // Status data
                 statusText.textContent =
-                `Data tahun ${year} berhasil dimuat • ${districts.length} kecamatan.`;
+                    `Data tahun ${year} berhasil dimuat • ${districts.length} kecamatan.`;
 
                 statusDot.className =
-                'w-2 h-2 rounded-full bg-leaf';
-
+                    'w-2 h-2 rounded-full bg-leaf';
 
                 // Status AI
                 document.getElementById('aiBpsStatus').textContent =
-                `Statistik BPS tahun ${year} berhasil dimuat untuk ${districts.length} kecamatan.`;
+                    `Statistik BPS tahun ${year} berhasil dimuat untuk ${districts.length} kecamatan.`;
 
                 document.getElementById('aiInsightBadge').textContent =
-                'STATISTIK BPS TERSEDIA';
-
+                    'STATISTIK BPS TERSEDIA';
 
                 // ==================================
                 // RINGKASAN INSIGHT BERDASARKAN BPS
@@ -1217,24 +1225,22 @@
                 );
 
                 const top = [...districts]
-                .filter(item => validNumber(item.production_quintal))
-                .sort((a, b) => {
-                    return Number(b.production_quintal) -
-                    Number(a.production_quintal);
-                })[0];
-
+                    .filter(item => validNumber(item.production_quintal))
+                    .sort((a, b) => {
+                        return Number(b.production_quintal) -
+                            Number(a.production_quintal);
+                    })[0];
 
                 document.getElementById('aiInsightText').textContent =
-                `Pada tahun ${year}, total luas panen yang terakumulasi ` +
-                `dari data kecamatan adalah ${fmt(totalArea)} hektare ` +
-                `dengan produksi ${fmt(totalProduction)} kuintal ` +
-                `(${fmt(totalProduction / 10)} ton). ` +
-                `Kecamatan dengan produksi tertinggi pada data yang tersedia ` +
-                `adalah ${top?.district_name || 'belum dapat ditentukan'}` +
-                (top ? ` dengan ${fmt(top.production_quintal)} kuintal.` : '.') +
-                ` Ringkasan ini merupakan deskripsi statistik BPS, ` +
-                `bukan prediksi hasil panen atau diagnosis kondisi tanaman.`;
-
+                    `Pada tahun ${year}, total luas panen yang terakumulasi ` +
+                    `dari data kecamatan adalah ${fmt(totalArea)} hektare ` +
+                    `dengan produksi ${fmt(totalProduction)} kuintal ` +
+                    `(${fmt(totalProduction / 10)} ton). ` +
+                    `Kecamatan dengan produksi tertinggi pada data yang tersedia ` +
+                    `adalah ${top?.district_name || 'belum dapat ditentukan'}` +
+                    (top ? ` dengan ${fmt(top.production_quintal)} kuintal.` : '.') +
+                    ` Ringkasan ini merupakan deskripsi statistik BPS, ` +
+                    `bukan prediksi hasil panen atau diagnosis kondisi tanaman.`;
 
                 // ==================================
                 // PERBANDINGAN DENGAN TAHUN SEBELUMNYA
@@ -1247,13 +1253,13 @@
                     const previous = await fetchBps(previousYear);
 
                     if (seq === requestSequence) {
-                        updateComparison(districts, previous);
+                        updateComparison(districts, previous, year);
                     }
 
                 } catch (error) {
 
                     if (seq === requestSequence) {
-                        updateComparison(districts, null);
+                        updateComparison(districts, null, year);
                     }
 
                 }
@@ -1271,22 +1277,22 @@
                 );
 
                 statusText.textContent =
-                error.message ||
-                'Terjadi kesalahan saat menghubungkan ke BPS.';
+                    error.message ||
+                    'Terjadi kesalahan saat menghubungkan ke BPS.';
 
                 statusDot.className =
-                'w-2 h-2 rounded-full bg-red-500';
+                    'w-2 h-2 rounded-full bg-red-500';
 
                 document.getElementById('aiBpsStatus').textContent =
-                'Data statistik BPS gagal dimuat.';
+                    'Data statistik BPS gagal dimuat.';
 
                 document.getElementById('aiInsightBadge').textContent =
-                'DATA BELUM TERSEDIA';
+                    'DATA BELUM TERSEDIA';
 
                 document.getElementById('aiInsightText').textContent =
-                'Insight belum dapat disusun karena data statistik BPS tidak berhasil dimuat.';
+                    'Insight belum dapat disusun karena data statistik BPS tidak berhasil dimuat.';
 
-                updateComparison([], null);
+                updateComparison([], null, year);
 
             }
 
